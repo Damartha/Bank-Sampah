@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import '../Admin/profile_admin.dart';
-import '../Admin/transaksi_manual.dart'; // pastikan path sesuai
 
 class Sidebar extends StatelessWidget {
   final int selectedIndex;
@@ -14,47 +12,43 @@ class Sidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> menu = [
+      {"title": "Beranda", "icon": Icons.home},
+      {"title": "Profile", "icon": Icons.person},
+      {"title": "Riwayat", "icon": Icons.history},
+      {"title": "Transaksi Manual", "icon": Icons.swap_horiz},
+      {"title": "Logout", "icon": Icons.logout},
+    ];
+
     return Drawer(
-      child: ListView(
+      child: ListView.builder(
         padding: EdgeInsets.zero,
-        children: [
-          const DrawerHeader(
-            decoration: BoxDecoration(color: Colors.green),
-            child: Text(
-              "Bank Sampah",
-              style: TextStyle(color: Colors.white, fontSize: 18),
+        itemCount: menu.length,
+        itemBuilder: (context, index) {
+          final item = menu[index];
+          final bool isSelected = selectedIndex == index;
+
+          return ListTile(
+            leading: Icon(
+              item['icon'],
+              color: isSelected ? Colors.green : Colors.black54,
             ),
-          ),
-          _drawerItem(Icons.home, "Beranda", 0, context),
-          _drawerItem(Icons.person, "Profile", 1, context),
-          _drawerItem(Icons.history, "Riwayat", 2, context),
-          _drawerItem(Icons.swap_horiz, "Transaksi", 3, context),
-          _drawerItem(Icons.exit_to_app, "Keluar", 4, context),
-        ],
+            title: Text(
+              item['title'],
+              style: TextStyle(
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                color: isSelected ? Colors.green : Colors.black87,
+              ),
+            ),
+            onTap: () {
+              Navigator.pop(context); // tutup drawer
+              Future.delayed(const Duration(milliseconds: 180), () {
+                onItemSelected(index); // kirim index ke halaman
+              });
+            },
+          );
+        },
       ),
-    );
-  }
-
-  Widget _drawerItem(IconData icon, String title, int index, BuildContext context) {
-    return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      selected: selectedIndex == index,
-      onTap: () {
-        onItemSelected(index);
-
-        if (index == 1) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const ProfilePage()),
-          );
-        } else if (index == 3) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const TransaksiPage()),
-          );
-        }
-      },
     );
   }
 }

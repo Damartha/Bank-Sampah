@@ -20,46 +20,79 @@ class _TransaksiPageState extends State<TransaksiPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 1,
+        centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.black87),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: "Bank ", style: TextStyle(color: Colors.black)),
-              TextSpan(text: "Sampah", style: TextStyle(color: Colors.green)),
+              TextSpan(
+                text: "Bank ",
+                style: TextStyle(
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              TextSpan(
+                text: "Sampah",
+                style: TextStyle(
+                  color: Colors.green,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
           ),
         ),
-        centerTitle: true,
-        backgroundColor: Colors.white,
-        elevation: 1,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: SingleChildScrollView(
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 8,
+                offset: Offset(0, 2),
+              ),
+            ],
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Nama
-              const Text("Nama :"),
-              TextField(
-                controller: namaController,
-                decoration: const InputDecoration(border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 12),
-
-              // Tanggal
-              const Text("Tanggal :"),
-              TextField(
-                controller: tanggalController,
-                readOnly: true,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  hintText: "Pilih Tanggal",
+              const Text(
+                "Form Transaksi",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green,
                 ),
+              ),
+              const SizedBox(height: 20),
+
+              // NAMA
+              _buildLabel("Nama Nasabah"),
+              _buildTextField(
+                controller: namaController,
+                hint: "Masukkan nama nasabah",
+                icon: Icons.person_outline,
+              ),
+
+              const SizedBox(height: 16),
+              _buildLabel("Tanggal Transaksi"),
+              _buildTextField(
+                controller: tanggalController,
+                hint: "Pilih tanggal",
+                icon: Icons.calendar_today_outlined,
+                readOnly: true,
                 onTap: () async {
                   DateTime? picked = await showDatePicker(
                     context: context,
@@ -73,65 +106,159 @@ class _TransaksiPageState extends State<TransaksiPage> {
                   }
                 },
               ),
-              const SizedBox(height: 12),
 
-              // Petugas
-              const Text("Nama petugas :"),
-              TextField(
+              const SizedBox(height: 16),
+              _buildLabel("Nama Petugas"),
+              _buildTextField(
                 controller: petugasController,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  hintText: "Nama Petugas",
-                ),
+                hint: "Masukkan nama petugas",
+                icon: Icons.badge_outlined,
               ),
-              const SizedBox(height: 12),
 
-              // Dropdown jenis
-              DropdownButtonFormField<String>(
+              const SizedBox(height: 16),
+              _buildLabel("Jenis Sampah 1"),
+              _buildDropdown(
                 value: jenis1,
-                items: jenisSampah
-                    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                    .toList(),
-                onChanged: (value) => setState(() => jenis1 = value),
-                decoration: const InputDecoration(border: OutlineInputBorder()),
+                items: jenisSampah,
+                onChanged: (v) => setState(() => jenis1 = v),
               ),
-              const SizedBox(height: 12),
-              DropdownButtonFormField<String>(
-                value: jenis2,
-                items: jenisSampah
-                    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                    .toList(),
-                onChanged: (value) => setState(() => jenis2 = value),
-                decoration: const InputDecoration(border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 20),
 
-              // Tombol
+              const SizedBox(height: 16),
+              _buildLabel("Jenis Sampah 2"),
+              _buildDropdown(
+                value: jenis2,
+                items: jenisSampah,
+                onChanged: (v) => setState(() => jenis2 = v),
+              ),
+
+              const SizedBox(height: 24),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-                    onPressed: () {},
-                    child: const Text("Tambah"),
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      icon: const Icon(Icons.add_circle_outline, color: Colors.white  ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.green.shade600,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                      ),
+                      onPressed: () {},
+                      label: const Text(
+                        "Tambah",
+                        style: TextStyle(fontSize: 16,color: Colors.white),
+                      ),
+                    ),
                   ),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                    onPressed: () {},
-                    child: const Text("Kurang"),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      icon: const Icon(Icons.remove_circle_outline,color: Colors.white),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red.shade600,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                      ),
+                      onPressed: () {},
+                      label: const Text(
+                        "Kurang",
+                        style: TextStyle(fontSize: 16,color: Colors.white),
+                      ),
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Center(
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+                child: ElevatedButton.icon(
+                  icon: const Icon(Icons.cloud_upload_outlined, color: Colors.white),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orange.shade700,
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 14, horizontal: 30),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
+                  ),
                   onPressed: () {},
-                  child: const Text("Unggah"),
+                  label: const Text(
+                    "Unggah",
+                    style: TextStyle(fontSize: 16,color: Colors.white),
+                  ),
                 ),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLabel(String text) {
+    return Text(
+      text,
+      style: const TextStyle(
+        fontWeight: FontWeight.w600,
+        fontSize: 15,
+        color: Colors.black87,
+      ),
+    );
+  }
+
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String hint,
+    IconData? icon,
+    bool readOnly = false,
+    VoidCallback? onTap,
+  }) {
+    return TextField(
+      controller: controller,
+      readOnly: readOnly,
+      onTap: onTap,
+      decoration: InputDecoration(
+        prefixIcon: icon != null
+            ? Icon(icon, color: Colors.green)
+            : const SizedBox.shrink(),
+        hintText: hint,
+        filled: true,
+        fillColor: const Color(0xFFF5F5F5),
+        contentPadding:
+            const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.black12),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.green, width: 1.5),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdown({
+    required String? value,
+    required List<String> items,
+    required ValueChanged<String?> onChanged,
+  }) {
+    return DropdownButtonFormField<String>(
+      value: value,
+      items: items
+          .map((e) => DropdownMenuItem(
+                value: e,
+                child: Text(e),
+              ))
+          .toList(),
+      onChanged: onChanged,
+      decoration: InputDecoration(
+        prefixIcon: const Icon(Icons.recycling_outlined, color: Colors.green),
+        filled: true,
+        fillColor: const Color(0xFFF5F5F5),
+        contentPadding:
+            const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
         ),
       ),
     );
